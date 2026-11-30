@@ -13,15 +13,15 @@ export default async function Home() {
   ]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <BannerCarousel banners={banners} />
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <section id="calendario" className="min-h-[380px] scroll-mt-4 overflow-hidden rounded-3xl bg-white shadow-sm">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <section id="calendario" className="scroll-mt-4 overflow-hidden rounded-3xl bg-white shadow-sm">
           <Calendar eventos={eventos} />
         </section>
 
-        <section className="min-h-[380px] rounded-3xl bg-white p-5 shadow-sm">
+        <section className="rounded-3xl bg-white p-5 shadow-sm">
           <h2 className="border-b border-brand pb-3 text-center text-lg font-medium text-brand">Comunicados</h2>
           <ul>
             {comunicados.map((c, k) => (
@@ -34,13 +34,13 @@ export default async function Home() {
         </section>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
         <aside className="contents">
           {repos.map((r, k) => {
             const Icone = icones[r.icone as keyof typeof icones] ?? FolderOpen;
             return (
-              <Link key={r.id} href={`/repositorios/${r.id}`} className={`fade-up press flex h-[88px] flex-col items-center justify-center gap-1 rounded-2xl text-sm font-semibold text-white shadow-md hover:brightness-95 ${k % 2 ? "bg-teal-500" : "bg-brand"}`}>
-                <Icone size={26} /> {r.nome}
+              <Link key={r.id} href={`/repositorios/${r.id}`} className={`fade-up press flex h-16 flex-col items-center justify-center gap-1 rounded-2xl text-sm font-semibold text-white shadow-md hover:brightness-95 ${k % 2 ? "bg-teal-500" : "bg-brand"}`}>
+                <Icone size={22} /> {r.nome}
               </Link>
             );
           })}

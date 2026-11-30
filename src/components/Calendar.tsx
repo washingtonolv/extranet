@@ -34,17 +34,17 @@ export default function Calendar({ eventos }: { eventos: Evento[] }) {
   };
 
   return (
-    <div className="flex h-full min-h-[380px] flex-col sm:flex-row">
+    <div className="flex h-full flex-col sm:flex-row">
       {/* Painel do dia */}
-      <div className="flex shrink-0 flex-col bg-brand p-6 text-white sm:w-[36%]">
-        <p className="text-8xl font-bold leading-none">{selData.getDate()}</p>
-        <p className="mt-2 text-lg font-medium">{DIAS_LONGOS[selData.getDay()]}</p>
+      <div className="flex shrink-0 flex-col bg-brand p-4 text-white sm:w-[30%] sm:min-w-[150px]">
+        <p className="text-6xl font-bold leading-none">{selData.getDate()}</p>
+        <p className="mt-1 text-base font-medium">{DIAS_LONGOS[selData.getDay()]}</p>
         <p className="text-sm text-white/70">{MESES[selData.getMonth()]} de {selData.getFullYear()}</p>
 
-        <div className="mt-6 border-t border-white/25 pt-4">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-white/70">Eventos do dia</p>
+        <div className="mt-3 border-t border-white/25 pt-3">
+          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-white/70">Eventos do dia</p>
           {doDia.length ? (
-            <ul className="space-y-1.5 text-sm">
+            <ul className="space-y-1 text-xs">
               {doDia.map((e) => (
                 <li key={e.id} className="flex gap-2"><span>•</span><span className="font-medium">{e.titulo}</span></li>
               ))}
@@ -56,29 +56,29 @@ export default function Calendar({ eventos }: { eventos: Evento[] }) {
       </div>
 
       {/* Grade do mês */}
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-3">
         <div className="flex items-center justify-between">
           <div className="flex gap-1">
-            <button aria-label="Mês anterior" onClick={() => ir(mes - 1)} className="press rounded-full p-1.5 text-neutral-500 hover:bg-brand-soft hover:text-brand"><ChevronLeft size={18} /></button>
-            <button aria-label="Próximo mês" onClick={() => ir(mes + 1)} className="press rounded-full p-1.5 text-neutral-500 hover:bg-brand-soft hover:text-brand"><ChevronRight size={18} /></button>
+            <button aria-label="Mês anterior" onClick={() => ir(mes - 1)} className="press rounded-full p-1 text-neutral-500 hover:bg-brand-soft hover:text-brand"><ChevronLeft size={16} /></button>
+            <button aria-label="Próximo mês" onClick={() => ir(mes + 1)} className="press rounded-full p-1 text-neutral-500 hover:bg-brand-soft hover:text-brand"><ChevronRight size={16} /></button>
           </div>
-          <h2 className="text-xl font-semibold text-neutral-300">
+          <h2 className="text-base font-semibold text-neutral-300">
             <span className="text-ink">{MESES[mes]}</span> {ano}
           </h2>
         </div>
 
         {/* Faixa de meses */}
-        <div className="mt-3 flex justify-between border-b border-neutral-200 pb-2 text-[11px] text-neutral-400">
+        <div className="mt-1.5 flex justify-between border-b border-neutral-200 pb-1 text-[10px] text-neutral-400">
           {MESES.map((m, k) => (
             <button key={m} onClick={() => ir(k)} className={k === mes ? "font-bold text-ink" : "hover:text-brand"}>{m.slice(0, 3)}</button>
           ))}
         </div>
 
-        <div className="mt-3 grid grid-cols-7 text-center text-xs font-bold text-neutral-600">
-          {DIAS.map((d) => <span key={d} className="py-1">{d}</span>)}
+        <div className="mt-1.5 grid grid-cols-7 text-center text-[10px] font-bold text-neutral-600">
+          {DIAS.map((d) => <span key={d} className="py-0.5">{d}</span>)}
         </div>
 
-        <div className="grid flex-1 grid-cols-7 place-items-center text-sm" style={{ gridTemplateRows: `repeat(${linhas}, minmax(0, 1fr))` }}>
+        <div className="grid flex-1 grid-cols-7 place-items-center text-xs" style={{ gridTemplateRows: `repeat(${linhas}, minmax(1.9rem, 1fr))` }}>
           {dias.slice(0, linhas * 7).map((d) => {
             const k = iso(d);
             const fora = d.getMonth() !== mes;
@@ -88,7 +88,7 @@ export default function Calendar({ eventos }: { eventos: Evento[] }) {
               <button
                 key={k}
                 onClick={() => { setSel(k); if (fora) ir(d.getMonth(), d.getFullYear()); }}
-                className={`press relative flex h-9 w-9 items-center justify-center rounded-full
+                className={`press relative flex h-7 w-7 items-center justify-center rounded-full
                   ${ehHoje ? "bg-brand font-semibold text-white" : ativo ? "ring-2 ring-brand text-brand font-semibold" : fora ? "text-neutral-300 hover:bg-neutral-100" : "text-neutral-700 hover:bg-brand-soft"}`}
               >
                 {d.getDate()}

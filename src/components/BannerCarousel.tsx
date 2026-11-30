@@ -22,7 +22,7 @@ export default function BannerCarousel({ banners }: { banners: Banner[] }) {
     <div
       onMouseEnter={() => setPausado(true)}
       onMouseLeave={() => setPausado(false)}
-      className="relative h-[360px] overflow-hidden rounded-3xl bg-gradient-to-br from-brand-soft via-teal-300 to-brand shadow-sm sm:h-[480px] lg:h-[56vh] lg:min-h-[520px]"
+      className="relative h-[200px] overflow-hidden rounded-3xl bg-gradient-to-br from-brand-soft via-teal-300 to-brand shadow-sm sm:h-[240px] lg:h-[clamp(240px,32vh,340px)]"
     >
       {/* Crossfade entre slides: só opacidade, movimento na tela = ease-in-out */}
       {banners.map((b, k) => (
@@ -32,13 +32,13 @@ export default function BannerCarousel({ banners }: { banners: Banner[] }) {
           aria-hidden={k !== i}
           tabIndex={k === i ? 0 : -1}
           style={{ transitionTimingFunction: "var(--ease-in-out)" }}
-          className={`absolute inset-0 flex items-center px-12 transition-opacity duration-500 motion-reduce:duration-200 ${k === i ? "opacity-100" : "pointer-events-none opacity-0"}`}
+          className={`absolute inset-0 flex items-center px-16 transition-opacity duration-500 motion-reduce:duration-200 ${k === i ? "opacity-100" : "pointer-events-none opacity-0"}`}
         >
           {b.imagem_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={b.imagem_url} alt={b.titulo} className="absolute inset-0 h-full w-full object-cover" />
           ) : (
-            <h2 className="max-w-xl text-4xl font-bold text-white drop-shadow sm:text-5xl">{b.titulo}</h2>
+            <h2 className="max-w-xl text-3xl font-bold text-white drop-shadow sm:text-4xl">{b.titulo}</h2>
           )}
         </Link>
       ))}
