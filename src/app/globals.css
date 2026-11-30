@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #05918c;
+  --color-brand-dark: #04706c;
+  --color-brand-soft: #d6efed;
+  --color-ink: #262626;
+  --color-canvas: #f5f7fa;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+:root {
+  /* Curvas fortes (as nativas do CSS são fracas demais) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* entradas e interações de UI */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* movimento na tela */
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Feedback imediato ao pressionar: escala sutil, só propriedades específicas (nunca "all") */
+.press {
+  transition-property: transform, background-color, color, box-shadow, opacity, filter;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Levanta o card no hover (só em dispositivos com mouse; o Tailwind já restringe hover:) */
+.lift {
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.25);
+}
+
+/* Entrada escalonada: 45ms entre itens, 300ms, ease-out. Decorativa: não bloqueia cliques. */
+.fade-up {
+  opacity: 0;
+  animation: fade-up 300ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Card de login / blocos que entram: sai de scale(0.97), nunca de scale(0) */
+.pop-in {
+  animation: pop-in 250ms var(--ease-out) both;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+}
+
+/* Reduzir movimento = menos e mais suave, não zero: mantém opacidade, remove deslocamento */
+@media (prefers-reduced-motion: reduce) {
+  .press:active,
+  .lift:hover {
+    transform: none;
+  }
+  .fade-up,
+  .pop-in {
+    animation-name: fade-only;
+    animation-duration: 200ms;
+  }
+  @keyframes fade-only {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
