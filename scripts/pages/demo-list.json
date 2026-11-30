@@ -1,0 +1,11 @@
+{
+  "configurado": true,
+  "entradas": [
+    { "tipo": "pasta", "id": "id:demo1", "nome": "Artes de Natal" },
+    { "tipo": "pasta", "id": "id:demo2", "nome": "Tabelas de preço" },
+    { "tipo": "pasta", "id": "id:demo3", "nome": "Vídeos de treinamento" },
+    { "tipo": "arquivo", "id": "id:demo4", "nome": "Guia Comercial - Ciclo 19.pdf", "tamanho": 2400000 },
+    { "tipo": "arquivo", "id": "id:demo5", "nome": "One Page - Campanha 15.pdf", "tamanho": 860000 },
+    { "tipo": "arquivo", "id": "id:demo6", "nome": "Kit Natal - Regras.docx", "tamanho": 120000 }
+  ]
+}
